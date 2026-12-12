@@ -250,6 +250,11 @@ class PackageUrlParser
     }
 
     /**
+     * Segments are percent-decoded first and filtered afterwards,
+     * so that encoded '.' and '..' segments are discarded as well.
+     *
+     * @throws \DomainException if a decoded segment contains a slash
+     *
      * @psalm-return TSubpath
      */
     public function normalizeSubpath(?string $data): ?string
@@ -262,9 +267,14 @@ class PackageUrlParser
         }
 
         $segments = explode('/', trim($data, '/'));
+        $segments = array_map('rawurldecode', $segments);
         /** @see BuildParseTrait::isUsefulSubpathSegment() */
         $segments = array_filter($segments, [$this, 'isUsefulSubpathSegment']);
-        $segments = array_map('rawurldecode', $segments);
+        foreach ($segments as $segment) {
+            if (false !== strpos($segment, '/')) {
+                throw new \DomainException("Subpath segment must not contain a slash: '{$segment}'");
+            }
+        }
         $subpath = implode('/', $segments);
 
         return '' === $subpath
