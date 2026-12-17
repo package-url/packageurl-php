@@ -30,6 +30,7 @@ declare(strict_types=1);
 namespace PackageUrl\Tests;
 
 use Generator;
+use PackageUrl\DomainException;
 use PackageUrl\PackageUrlParser;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -197,5 +198,27 @@ class PackageUrlParserTest extends TestCase
         yield 'encoded' => ['some%20path/', 'some path'];
         yield 'complex' => ['//.foo/./bar./..//Baz%20ooF/', '.foo/bar./Baz ooF'];
         yield 'dot complex' => ['/./..//./', null];
+        yield 'encoded dot' => ['%2E/path', 'path'];
+        yield 'encoded dot dot' => ['%2E%2E/%2E%2E/path', 'path'];
+        yield 'encoded dot dot lowercase' => ['%2e%2e', null];
+        yield 'partly encoded dot dot' => ['.%2E/path/%2E.', 'path'];
+        yield 'encoded dots in a name' => ['%2Efoo/bar%2E', '.foo/bar.'];
+    }
+
+    /**
+     * @psalm-return Generator<non-empty-string, array{string}>
+     */
+    public static function dpNormalizeSubpathInvalid(): Generator
+    {
+        yield 'encoded slash' => ['some%2Fpath'];
+        yield 'encoded slash with dot dot' => ['a%2F..%2F..%2Fb'];
+        yield 'encoded slash lowercase' => ['..%2f..'];
+    }
+
+    #[DataProvider('dpNormalizeSubpathInvalid')]
+    public function testNormalizeSubpathThrowsOnEncodedSlash(string $input): void
+    {
+        $this->expectException(DomainException::class);
+        $this->sut->normalizeSubpath($input);
     }
 }
