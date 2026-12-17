@@ -29,8 +29,8 @@ declare(strict_types=1);
 
 namespace PackageUrl\Tests;
 
-use DomainException;
 use Generator;
+use PackageUrl\DomainException;
 use PackageUrl\PackageUrlParser;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;

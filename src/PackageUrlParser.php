@@ -253,7 +253,7 @@ class PackageUrlParser
      * Segments are percent-decoded first and filtered afterwards,
      * so that encoded '.' and '..' segments are discarded as well.
      *
-     * @throws \DomainException if a decoded segment contains a slash
+     * @throws DomainException if a decoded segment contains a slash
      *
      * @psalm-return TSubpath
      */
@@ -272,7 +272,7 @@ class PackageUrlParser
         $segments = array_filter($segments, [$this, 'isUsefulSubpathSegment']);
         foreach ($segments as $segment) {
             if (false !== strpos($segment, '/')) {
-                throw new \DomainException("Subpath segment must not contain a slash: '{$segment}'");
+                throw new DomainException("Subpath segment must not contain a slash: '{$segment}'");
             }
         }
         $subpath = implode('/', $segments);
