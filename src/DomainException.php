@@ -31,8 +31,6 @@ namespace PackageUrl;
 
 /**
  * Thrown when data is invalid according to the package URL specification.
- *
- * Extends the SPL DomainException, so existing catch blocks keep working.
  */
 class DomainException extends \DomainException
 {
