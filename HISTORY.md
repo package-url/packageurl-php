@@ -4,6 +4,11 @@
 
 <!-- new unreleased items here -->
 
+* Fixed
+  * Methods `\PackageUrl\PackageUrl::toString()`, `\PackageUrl\PackageUrlBuilder::build()` and `\PackageUrl\PackageUrlBuilder::normalizeName()` percent-encode a `/` inside the name ([#320])
+
+[#320]: https://github.com/package-url/packageurl-php/issues/320
+
 ## 2.1.0 - 2026-11-25
 
 * Added
