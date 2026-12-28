@@ -4,6 +4,8 @@
 
 <!-- new unreleased items here -->
 
+## 3.0.0 - 2026-12-28
+
 * BREAKING change
   * Methods `\PackageUrl\PackageUrl::fromString()` and `\PackageUrl\PackageUrlParser::normalizeSubpath()` throw a `\PackageUrl\DomainException` if any subpath segment contains an encoded `/` ([#316] via [#317])
 * Fixed
