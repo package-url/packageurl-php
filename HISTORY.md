@@ -8,11 +8,14 @@
   * Methods `\PackageUrl\PackageUrl::fromString()` and `\PackageUrl\PackageUrlParser::normalizeSubpath()` throw a `\PackageUrl\DomainException` if any subpath segment contains an encoded `/` ([#316] via [#317])
 * Fixed
   * Methods `\PackageUrl\PackageUrl::fromString()` and `\PackageUrl\PackageUrlParser::normalizeSubpath()` properly drop encoded `.`/`..` subpath segments ([#316] via [#317])
+  * Methods `\PackageUrl\PackageUrl::toString()`, `\PackageUrl\PackageUrlBuilder::build()` and `\PackageUrl\PackageUrlBuilder::normalizeName()` percent-encode a `/` inside the name ([#320] via [#321])
 * Added
   * Class `\PackageUrl\DomainException`, a subclass of `\DomainException` (via [#317])
 
 [#316]: https://github.com/package-url/packageurl-php/issues/316
 [#317]: https://github.com/package-url/packageurl-php/pull/317
+[#320]: https://github.com/package-url/packageurl-php/issues/320
+[#321]: https://github.com/package-url/packageurl-php/pull/321
 
 ## 2.1.0 - 2026-11-25
 

@@ -77,7 +77,7 @@ class PackageUrlBuilderTest extends TestCase
      * @psalm-param non-empty-string|null $type
      */
     #[DataProviderExternal(_data\MiscProvider::class, 'normalizeNameSpecials')]
-    #[DataProvider('dpStringsToEncoded')]
+    #[DataProvider('dpNameToEncoded')]
     public function testNormalizeName(?string $input, ?string $expectedOutput, string $type = ''): void
     {
         $normalized = $this->sut->normalizeName($input, $type);
@@ -143,6 +143,12 @@ class PackageUrlBuilderTest extends TestCase
         );
     }
 
+    public function testBuildNameWithSlash(): void
+    {
+        $built = $this->sut->build('generic', 'some/Namespace', 'some/Name', null, null, null);
+        self::assertSame('pkg:generic/some/Namespace/some%2FName', $built);
+    }
+
     /**
      * @psalm-param TDataSet $data
      */
@@ -194,6 +200,17 @@ class PackageUrlBuilderTest extends TestCase
     {
         yield 'some:string' => ['some:String', 'some:String'];
         yield 'some/string' => ['some/String', 'some/String'];
+        yield 'encoded string' => ['some "encoded" string', 'some%20%22encoded%22%20string'];
+    }
+
+    /**
+     * @psalm-return Generator<non-empty-string, array{string, string}>
+     */
+    public static function dpNameToEncoded(): Generator
+    {
+        yield 'some:string' => ['some:String', 'some:String'];
+        yield 'some/string' => ['some/String', 'some%2FString'];
+        yield 'surrounding slashes' => ['/some/String/', 'some%2FString'];
         yield 'encoded string' => ['some "encoded" string', 'some%20%22encoded%22%20string'];
     }
 

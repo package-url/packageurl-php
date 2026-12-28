@@ -138,7 +138,7 @@ class PackageUrlBuilder
         }
         $data = $this->normalizeNameForType($data, $type);
 
-        return $this->encode($data);
+        return strtr($this->encode($data), ['/' => '%2F']);
     }
 
     /**
