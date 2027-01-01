@@ -32,7 +32,7 @@
     },
     "require-dev": {
         "ext-json": "*",
-        "phpunit/phpunit": "12.5.50",
+        "phpunit/phpunit": "13.5.6",
         "roave/security-advisories": "dev-latest"
     },
     "prefer-stable": true,
